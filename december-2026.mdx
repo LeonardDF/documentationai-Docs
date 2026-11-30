@@ -1,0 +1,65 @@
+---
+title: December 2026 Release Log
+description: >-
+  Find restaurants by operating hours, review business addresses for fraud,
+  and explore expanded property and People Data guidance.
+---
+
+## New Features
+
+New and expanded guides help you find restaurants and properties, review fraud signals, and identify people affected by cyberattacks.
+
+### Search restaurants by operating hours
+
+The [restaurant search guide](/docs/search-for-specific-restaurants) now shows how to find locations with hours on file and search for meal periods. Hours are returned as text, so applications that need machine-readable opening and closing times must parse them.
+
+### Flag orders shipping to business addresses
+
+The [fraud guide](/docs/identify-e-commerce-orders-shipping-to-frauded-addresses) now shows how to use `businessesAtAddress` and `propertyType` to identify commercial locations entered as residential shipping addresses. A home-based business can also appear in the results, so use the field alongside other fraud signals.
+
+### Search properties by location
+
+The rewritten [latitude and longitude guide](/docs/search-latitude-longitude-for-properties) adds radius search guidance, a sold-property comps report, and examples for retrieving larger result sets.
+
+### Find dental offices
+
+The expanded [dental offices guide](/docs/find-locations-of-dental-offices) adds keyword and location filters, guidance for counting results before downloading, and fields to review in returned records.
+
+### Identify cyberattack targets
+
+The guides for [companies with targeted employees](/docs/identifying-companies-with-employees-targeted-by-cyberattacks) and [targeted employees](/docs/identifying-employees-targeted-by-cyberattacks) now summarize available data and show how to search a target list.
+
+## Updates
+
+### People Data schema
+
+The [People Data schema](/docs/people-data-schema) now includes:
+
+- `experiences`: Employment history with company and role details for each position.
+- `websites`: Websites associated with a person.
+
+### Property use cases
+
+The [Property Data use case hub](/docs/use-cases-for-property-data) now links to guides for property images, sold prices, commercial days on market, roofing leads, new homeowners, property contacts, and mortgage lenders.
+
+### Simpler query grouping
+
+The [Business](/docs/constructing-business-queries), [People](/docs/constructing-people-queries), and [Product](/docs/constructing-product-queries) query guides now recommend flat groupings and explain how nested groups are flattened. The [MCP Server](/mcp-server) and [Other LLMs](/other-llms) guides also include tips for avoiding queries that match too broadly.
+
+### Download cancellation
+
+The [download cancellation reference](/reference/cancel-a-download) now clarifies that you can cancel queued or running downloads. Records added before cancellation remain retrievable, and result links expire after seven days.
+
+### Guide addresses
+
+The [business address fuzzy match guide](/docs/fuzzy-match-business-address), [property count guide](/docs/property-count), fraud guide, and latitude and longitude guide have new addresses. Old links redirect to the updated pages.
+
+## Bug Fixes
+
+- Fixed the query in the [dental offices guide](/docs/find-locations-of-dental-offices) so the property type filter applies to both parts of the search.
+- Corrected the [Product Data use case page](/docs/use-cases-for-product-data) to refer to Product Data rather than People Data.
+
+## Coming Soon
+
+- **Normalized product categories.** A new normalized category will make it easier to find categories and build taxonomy.
+- **Official Claude and ChatGPT connectors.** The connectors are awaiting approval. Until then, use the [MCP server setup guide](/mcp-server) to connect either tool.
