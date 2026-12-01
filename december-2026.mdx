@@ -1,34 +1,9 @@
 ---
 title: December 2026 Release Log
 description: >-
-  Find restaurants by operating hours, review business addresses for fraud,
-  and explore expanded property and People Data guidance.
+  Find restaurants by operating hours, review business addresses for fraud, and
+  explore expanded property and People Data guidance.
 ---
-
-## New Features
-
-New and expanded guides help you find restaurants and properties, review fraud signals, and identify people affected by cyberattacks.
-
-### Search restaurants by operating hours
-
-The [restaurant search guide](/docs/search-for-specific-restaurants) now shows how to find locations with hours on file and search for meal periods. Hours are returned as text, so applications that need machine-readable opening and closing times must parse them.
-
-### Flag orders shipping to business addresses
-
-The [fraud guide](/docs/identify-e-commerce-orders-shipping-to-frauded-addresses) now shows how to use `businessesAtAddress` and `propertyType` to identify commercial locations entered as residential shipping addresses. A home-based business can also appear in the results, so use the field alongside other fraud signals.
-
-### Search properties by location
-
-The rewritten [latitude and longitude guide](/docs/search-latitude-longitude-for-properties) adds radius search guidance, a sold-property comps report, and examples for retrieving larger result sets.
-
-### Find dental offices
-
-The expanded [dental offices guide](/docs/find-locations-of-dental-offices) adds keyword and location filters, guidance for counting results before downloading, and fields to review in returned records.
-
-### Identify cyberattack targets
-
-The guides for [companies with targeted employees](/docs/identifying-companies-with-employees-targeted-by-cyberattacks) and [targeted employees](/docs/identifying-employees-targeted-by-cyberattacks) now summarize available data and show how to search a target list.
-
 ## Updates
 
 ### People Data schema
@@ -50,9 +25,29 @@ The [Business](/docs/constructing-business-queries), [People](/docs/constructing
 
 The [download cancellation reference](/reference/cancel-a-download) now clarifies that you can cancel queued or running downloads. Records added before cancellation remain retrievable, and result links expire after seven days.
 
-### Guide addresses
+### Documentation updates
 
-The [business address fuzzy match guide](/docs/fuzzy-match-business-address), [property count guide](/docs/property-count), fraud guide, and latitude and longitude guide have new addresses. Old links redirect to the updated pages.
+The [business address fuzzy match guide](/docs/fuzzy-match-business-address), [property count guide](/docs/property-count), fraud guide, and latitude and longitude guide have new addresses. New examples have been added. Old links redirect to the updated pages.
+
+#### Search restaurants by operating hours
+
+The [restaurant search guide](/docs/search-for-specific-restaurants) now shows how to find locations with hours on file and search for meal periods. Hours are returned as text, so applications that need machine-readable opening and closing times must parse them.
+
+#### Flag orders shipping to business addresses
+
+The [fraud guide](/docs/identify-e-commerce-orders-shipping-to-frauded-addresses) now shows how to use `businessesAtAddress` and `propertyType` to identify commercial locations entered as residential shipping addresses. A home-based business can also appear in the results, so use the field alongside other fraud signals.
+
+#### Search properties by location
+
+The rewritten [latitude and longitude guide](/docs/search-latitude-longitude-for-properties) adds radius search guidance, a sold-property comps report, and examples for retrieving larger result sets.
+
+#### Find dental offices
+
+The expanded [dental offices guide](/docs/find-locations-of-dental-offices) adds keyword and location filters, guidance for counting results before downloading, and fields to review in returned records.
+
+#### Identify cyberattack targets
+
+The guides for [companies with targeted employees](/docs/identifying-companies-with-employees-targeted-by-cyberattacks) and [targeted employees](/docs/identifying-employees-targeted-by-cyberattacks) now summarize available data and show how to search a target list.
 
 ## Bug Fixes
 
@@ -63,3 +58,4 @@ The [business address fuzzy match guide](/docs/fuzzy-match-business-address), [p
 
 - **Normalized product categories.** A new normalized category will make it easier to find categories and build taxonomy.
 - **Official Claude and ChatGPT connectors.** The connectors are awaiting approval. Until then, use the [MCP server setup guide](/mcp-server) to connect either tool.
+
