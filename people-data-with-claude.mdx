@@ -1,9 +1,11 @@
 ---
 title: People Data with Claude
-description: >-
-  Build Datafiniti people queries with Claude — in a plain conversation you run
-  yourself, or by letting a connected Claude run them for you.
 ---
+> For the complete documentation index, see [llms.txt](https://docs.datafiniti.co/llms.txt).
+> Use it to discover all available pages before exploring further.
+
+Build Datafiniti people queries with Claude — in a plain conversation you run yourself, or by letting a connected Claude run them for you.
+
 # Claude — People Examples
 
 <Callout kind="alert" collapsed="false">
@@ -47,7 +49,7 @@ When a value is quoted for an exact match (like the one above), which quote form
 
 Claude writes better people queries when you paste in [Constructing People Queries](https://docs.datafiniti.co/docs/constructing-people-queries). Field names like `title`, `emails`, and `phones` come straight from the schema — confirm them there rather than letting the model guess.
 
-Take the query Claude produced and run it in [Postman](https://docs.datafiniti.co/docs/postman-people-examples), cURL, or an SDK:
+Take the query Claude produced and run it in [Postman](https://docs.datafiniti.co/people-data-with-postman), cURL, or an SDK:
 
 ```json
 {
@@ -92,7 +94,7 @@ For brokers instead of owners, swap in `propertiesRepresented:*`.
 
 Take the key from step 1 and cross-reference it against the property database. For an owner, the key matches the property's `keys` field; for a broker, it matches `brokers.people_key`:
 
-> **You:** Now look up the property for key us/co/coloradosprings/4010baytowndr. Use the property data API to cross reference this.&#x20;
+> **You:** Now look up the property for key us/co/coloradosprings/4010baytowndr. Use the property data API to cross reference this.
 >
 > **Claude:** `keys:"us/co/coloradosprings/4010baytowndr"`
 
@@ -100,7 +102,7 @@ Run it yourself, or let a connected Claude chain the two calls — people search
 
 ```json
 {
-  "data_type": "property",
+  "data_type": "properties",
   "query": "keys:\"us/co/coloradosprings/4010baytowndr\"",
   "num_records": 1
 }
@@ -120,6 +122,7 @@ For the full walkthrough — including the broker path and the fields that matte
 
 ## Next steps
 
-- Same flow for [Property](https://docs.datafiniti.co/docs/claude-property-examples), [Product](https://docs.datafiniti.co/docs/claude-product-examples), or [Business](https://docs.datafiniti.co/docs/claude-business-examples) data.
+- Same flow for [Property](https://docs.datafiniti.co/property-data-with-claude), [Product](https://docs.datafiniti.co/product-data-with-claude), or [Business](https://docs.datafiniti.co/business-data-with-claude) data.
 - Setup for both paths: [Claude](https://docs.datafiniti.co/claude).
 - Full tool reference: [MCP Server](https://docs.datafiniti.co/mcp-server).
+

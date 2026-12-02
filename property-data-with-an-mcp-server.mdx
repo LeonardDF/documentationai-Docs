@@ -1,29 +1,33 @@
 ---
 title: Property Data with an MCP Server
-description: >-
-  Worked examples of querying Datafiniti property data through the MCP server —
-  counting, searching, downloading, and running a property prompt.
 ---
+> For the complete documentation index, see [llms.txt](https://docs.datafiniti.co/llms.txt).
+> Use it to discover all available pages before exploring further.
+
+#
+
+Worked examples of querying Datafiniti property data through the MCP server — counting, searching, paging, downloading, and running a property prompt.
+
 # Property Data with Datafiniti's MCP Server
 
 This guide walks through end-to-end examples of using the [MCP Server](https://docs.datafiniti.co/mcp-server) against **property data**. It assumes you've already connected a client and authenticated — see the [MCP Server](https://docs.datafiniti.co/mcp-server) guide for setup, transport, and the full tool reference.
 
-Every example here uses the same tools (`df_count`, `df_search`, `df_start_download`, `df_download_status`) and the same query syntax as the other data types; what changes are the fields, statuses, and views specific to property records. For the underlying reference, see the [Property Data Schema](https://docs.datafiniti.co/docs/property-data-schema) and [Constructing Property Queries](https://docs.datafiniti.co/docs/constructing-property-queries).
+Every example here uses the same tools (`df_count`, `df_search`, `df_pagination`, `df_start_download`, `df_download_status`) and the same query syntax as the other data types; what changes are the fields, statuses, and views specific to property records. For the underlying reference, see the [Property Data Schema](https://docs.datafiniti.co/docs/property-data-schema) and [Constructing Property Queries](https://docs.datafiniti.co/docs/constructing-property-queries).
 
 ## The goal
 
-Say we want **single-family homes currently for sale in Austin, TX** — first to see how many exist, then to pull a targeted sample, and finally to export the full set.
+Say we want **single-family homes currently for sale in Austin, TX** — first to see how many exist, then to pull a targeted sample, page through more, and finally to export the full set.
 
 ## 1. Size the result set with `df_count`
 
-Every tool call names the dataset with a `data_type` parameter — here `"data_type": "property"`. This is how the server knows to search property records rather than people, product, or business data. The accepted values are `property`, `people`, `product`, and `business`.
+Every tool call names the dataset with a `data_type` parameter — here `"data_type": "properties"`. This is how the server knows to search property records rather than people, product, or business data. The accepted values are `properties`, `people`, `products`, and `businesses`.
 
 Start with a count. It returns no records and costs no credits, so it's the cheapest way to check whether a query is scoped the way you expect before spending anything.
 
 ```json
 {
   "query": "country:US AND province:TX AND city:Austin AND propertyType:\"Single Family Dwelling\" AND mostRecentStatus:\"For Sale\"",
-  "data_type": "property"
+  "data_type": "properties"
 }
 ```
 
@@ -48,7 +52,7 @@ Now retrieve a handful of records. `df_search` returns up to 50 per call and cha
 ```json
 {
   "query": "country:US AND province:TX AND city:Austin AND propertyType:\"Single Family Dwelling\" AND mostRecentStatus:\"For Sale\"",
-  "data_type": "property",
+  "data_type": "properties",
   "num_records": 5,
   "view": ["address", "city", "province", "postalCode", "mostRecentPriceAmount", "numBedroom", "numBathroom"]
 }
@@ -89,7 +93,7 @@ Sale-side example:
 ```json
 {
   "query": "country:US AND province:TX AND mostRecentStatus:\"For Sale\"",
-  "data_type": "property"
+  "data_type": "properties"
 }
 ```
 
@@ -98,24 +102,55 @@ Rental-side example — note the different field:
 ```json
 {
   "query": "country:US AND province:TX AND mostRecentRentalStatus:\"For Rent\"",
-  "data_type": "property"
+  "data_type": "properties"
 }
 ```
 
 For the complete, verified set of status values and which side each belongs to, see [Possible Values for Property Fields](https://docs.datafiniti.co/docs/possible-values-for-property-fields).
 
-## 4. Export the full set with `df_start_download`
+<Callout kind="tip" collapsed="false">
+  **Looking up a specific address? Use its key**
+
+  To find one property, query its key rather than the street address: `keys:"us/<state>/<city>/<address>"`, all lowercase letters and digits, with the address in USPS form including any unit. For example, 123 Main St Unit 4, Austin TX becomes `keys:"us/tx/austin/123mainstunit4"`. A key matches the one record for that address; a quoted street address also matches every unit and duplicate record there. Batch several addresses as `keys:("us/tx/austin/123mainst" OR …)`, and fall back to `address:"…" AND postalCode:…` only for a key that counts 0.
+</Callout>
+
+## 4. Page through more results with `df_pagination`
+
+When the count is more than the 50 records one `df_search` returns but you don't need a full export, page through the results with `df_pagination`. Keep `query`, `sort`, `view`, and `num_records` identical to the sample in step 2 — that call already returned page 1 — and start at page 2:
+
+```json
+{
+  "query": "country:US AND province:TX AND city:Austin AND propertyType:\"Single Family Dwelling\" AND mostRecentStatus:\"For Sale\"",
+  "data_type": "properties",
+  "num_records": 5,
+  "page": 2,
+  "view": ["address", "city", "province", "postalCode", "mostRecentPriceAmount", "numBedroom", "numBathroom"]
+}
+```
+
+The response includes a `pagination` object. Call again with `page` set to `pagination.next_page` until `has_more` is `false`. Raise `num_records` (up to 50) to cover more records per call, but keep it the same on every page.
+
+<Callout kind="info" collapsed="false">
+  **Paging stops at 10,000 records**
+
+  `page × num_records` can't exceed 10,000, and each page charges credits per record returned, just like `df_search`. If you need more than a few pages, use `df_start_download` instead.
+</Callout>
+
+## 5. Export the full set with `df_start_download`
 
 When you want all matching records rather than a sample, start an asynchronous download. The number of records a download can return is governed by your Datafiniti subscription plan.
 
 ```json
 {
   "query": "country:US AND province:TX AND city:Austin AND propertyType:\"Single Family Dwelling\" AND mostRecentStatus:\"For Sale\"",
-  "data_type": "property",
+  "data_type": "properties",
+  "num_records": 3184,
   "format": "JSON",
   "view": ["address", "city", "province", "postalCode", "mostRecentPriceAmount", "numBedroom", "numBathroom"]
 }
 ```
+
+`num_records` is required (1–100,000): set it to the `df_count` result or fewer. Credits are charged per record when the job runs.
 
 This returns a download identifier. Poll it with `df_download_status`:
 
@@ -130,20 +165,19 @@ Once the status comes back complete, the response includes links to the result f
 <Callout kind="info" collapsed="false">
   **Download scope**
 
-  `df_start_download` is the right tool when a query's scope implies more than the 50 records a single `df_search` returns. Use the `df_count` from step 1 to decide.
+  Use the `df_count` from step 1 to pick a tool: `df_search` for up to 50 records, `df_pagination` (step 4) to page through up to 10,000, and `df_start_download` for a full export or anything larger.
 </Callout>
 
-## 5. Run a property prompt
+## 6. Run a property prompt
 
 Prompts turn a property use-case guide into a ready-to-run query template. For example, the `find_investment_properties` prompt builds a query for investment candidates and then tells the client whether to call `df_search` or `df_start_download` next.
 
 Because a property `status` argument has a small, verified value set, clients that render prompt forms show it as a dropdown rather than a free-text box, and the prompt routes the chosen value to the correct status field for you.
 
-For the full list of property prompts, see [Property Data with AI](https://docs.datafiniti.co/docs/property-data-with-ai).
+To see every property prompt the server exposes, list the prompts in your client (for example, Postman's prompt list or a `prompts/list` call).
 
 ## Next steps
 
-- Try the same flow for [People](https://docs.datafiniti.co/docs/mcp-server-people-examples), [Product](https://docs.datafiniti.co/docs/mcp-server-product-examples), or [Business](https://docs.datafiniti.co/docs/mcp-server-business-examples) data.
+- Try the same flow for [People](https://docs.datafiniti.co/people-data-with-an-mcp-server), [Product](https://docs.datafiniti.co/product-data-with-an-mcp-server), or [Business](https://docs.datafiniti.co/business-data-with-an-mcp-server) data.
 - Full tool reference and setup: [MCP Server](https://docs.datafiniti.co/mcp-server).
-- Property fields, statuses, and prompts: [Property Data with AI](https://docs.datafiniti.co/docs/property-data-with-ai).
 

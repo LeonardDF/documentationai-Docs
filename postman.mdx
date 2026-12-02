@@ -1,9 +1,13 @@
 ---
 title: Using Datafiniti's MCP with Postman
-description: >-
-  Connect to the Datafiniti MCP server from Postman to inspect its tools and
-  prompts and exercise responses before wiring up an agent.
 ---
+> For the complete documentation index, see [llms.txt](https://docs.datafiniti.co/llms.txt).
+> Use it to discover all available pages before exploring further.
+
+#
+
+Connect to the Datafiniti MCP server from Postman to inspect its tools and prompts and exercise responses before wiring up an agent.
+
 # Using Datafiniti's MCP with Postman
 
 Postman has first-class support for MCP, which makes it the easiest way to inspect the Datafiniti MCP server before you connect an AI agent to it. You can complete the MCP handshake, list the available tools and prompts, and call a tool by hand — all without writing any code.
@@ -75,6 +79,7 @@ List the available **tools**. You should see the Datafiniti tool set:
 
 ```typescript
 df_search
+df_pagination
 df_count
 df_start_download
 df_download_status
@@ -100,10 +105,11 @@ MCP prompt arguments are transmitted as a flat string-to-string map, so every ar
 
 ## 7. Call a Tool
 
-Now run a real query. Select the `df_search` tool and provide its arguments. For a property search, that's a query string and a record count:
+Now run a real query. Select the `df_search` tool and provide its arguments. For a property search, that's a data type, a query string, and a record count:
 
 ```typescript
 {
+  "data_type": "properties",
   "query": "country:US AND propertyType:\"Single Family Dwelling\"",
   "num_records": 1
 }
@@ -127,10 +133,10 @@ If a call fails, the tools that agents actually hit return a structured error ob
 }
 ```
 
-Branch on the stable `code` — for example `invalid_query`, `invalid_view`, `out_of_range`, `credit_limit_exceeded`, or `no_results` — rather than string-matching the `message`. This is the same error shape your agent will see in production, so it's worth confirming here.
+Branch on the stable `code` — for example `invalid_query`, `invalid_view`, `out_of_range`, `credit_limit_exceeded`, or `not_found` — rather than string-matching the `message`. This is the same error shape your agent will see in production, so it's worth confirming here. A query that matches nothing isn't an error: it returns a successful response with no records.
 
 ## Next steps
 
-Once you've confirmed the server responds and returns records, you're ready to point an AI agent at the same endpoint and token. See [Using Datafiniti with AI](/MCP-Overview) for the tool and prompt reference, and the per-data-type pages for [Property](/docs/property-data-with-postman), [People](/docs/people-data-with-postman), [Product](/product-data-with-postman), and [Business](/docs/business-data-with-postman) data.
+Once you've confirmed the server responds and returns records, you're ready to point an AI agent at the same endpoint and token. See [MCP Server](/mcp-server) for the tool and prompt reference, and the per-data-type pages for [Property](/property-data-with-postman-mcp), [People](/people-data-with-postman), [Product](/product-data-with-postman), and [Business](/business-data-with-postman-mcp) data.
 
 Was this page helpful?

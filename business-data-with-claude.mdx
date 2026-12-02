@@ -1,9 +1,13 @@
 ---
 title: Business Data with Claude
-description: >-
-  Build Datafiniti business queries with Claude — in a plain conversation you
-  run yourself, or by letting a connected Claude run them for you.
 ---
+> For the complete documentation index, see [llms.txt](https://docs.datafiniti.co/llms.txt).
+> Use it to discover all available pages before exploring further.
+
+#
+
+Build Datafiniti business queries with Claude — in a plain conversation you run yourself, or by letting a connected Claude run them for you.
+
 # Claude — Business Examples
 
 <Callout kind="alert" collapsed="false">
@@ -44,11 +48,11 @@ When a value is quoted for an exact match (like the one above), which quote form
 
 Paste in [Constructing Business Queries](https://docs.datafiniti.co/docs/constructing-business-queries) and [Possible Values for Business Fields](https://docs.datafiniti.co/docs/possible-values-for-business-fields) so Claude uses real category values and correct range syntax. Category and field names are the usual place a model guesses wrong.
 
-Take the query Claude produced and run it in [Postman](https://docs.datafiniti.co/docs/postman-business-examples), cURL, or an SDK. Mind the exact-match quoting (see the note above) — plain `"` in the raw query, escaped `\"` inside JSON:
+Take the query Claude produced and run it in [Postman](https://docs.datafiniti.co/business-data-with-postman-mcp), cURL, or an SDK. Mind the exact-match quoting (see the note above) — plain `"` in the raw query, escaped `\"` inside JSON:
 
 ```json
 {
-  "data_type": "business",
+  "data_type": "businesses",
   "query": "categories:hotels AND country:US AND revenue:[1000000 TO 5000000]",
   "num_records": 5,
   "view": [{"name": "name"}, {"name": "address"}, {"name": "city"}, {"name": "province"}, {"name": "phones"}]
@@ -67,12 +71,12 @@ Claude calls `df_count` first (free) to size the result, then `df_search` with t
 
 ```json
 {
-  "data_type": "business",
+  "data_type": "businesses",
   "query": "categories:hotels AND country:US AND province:NV AND revenue:[1000000 TO 5000000]"
 }
 ```
 
-With the connector active, searches and downloads charge credits against the account you authorized; counting is free. See [MCP Server](https://docs.datafiniti.co/mcp-server) for the full tool reference, and [Business Data with AI](https://docs.datafiniti.co/docs/business-data-with-ai) for business fields and prompts.
+With the connector active, searches and downloads charge credits against the account you authorized; counting is free. See [MCP Server](https://docs.datafiniti.co/mcp-server) for the full tool reference.
 
 ## Use case: search for specific restaurants
 
@@ -108,8 +112,9 @@ Run it yourself, or have a connected Claude call `df_search` — then `df_start_
 
 ```json
 {
-  "data_type": "business",
+  "data_type": "businesses",
   "query": "country:US AND province:CA AND (categories:vegan OR cuisines:vegan)",
+  "num_records": 1000,
   "format": "JSON",
   "view": [{"name": "name"}, {"name": "address"}, {"name": "city"}, {"name": "province"}, {"name": "categories"}, {"name": "cuisines"}]
 }
@@ -119,7 +124,7 @@ For the full walkthrough, see [Search for specific restaurants](https://docs.dat
 
 ## Next steps
 
-- Same flow for [Property](https://docs.datafiniti.co/docs/claude-property-examples), [People](https://docs.datafiniti.co/docs/claude-people-examples), or [Product](https://docs.datafiniti.co/docs/claude-product-examples) data.
+- Same flow for [Property](https://docs.datafiniti.co/property-data-with-claude), [People](https://docs.datafiniti.co/people-data-with-claude), or [Product](https://docs.datafiniti.co/product-data-with-claude) data.
 - Setup for both paths: [Claude](https://docs.datafiniti.co/claude).
 - Full tool reference: [MCP Server](https://docs.datafiniti.co/mcp-server).
 

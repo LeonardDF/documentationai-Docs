@@ -1,9 +1,13 @@
 ---
 title: Property Data with Claude
-description: >-
-  Build Datafiniti property queries with Claude — in a plain conversation you
-  run yourself, or by letting a connected Claude run them for you.
 ---
+> For the complete documentation index, see [llms.txt](https://docs.datafiniti.co/llms.txt).
+> Use it to discover all available pages before exploring further.
+
+#
+
+Build Datafiniti property queries with Claude — in a plain conversation you run yourself, or by letting a connected Claude run them for you.
+
 # Claude — Property Examples
 
 <Callout kind="alert" collapsed="false">
@@ -46,11 +50,11 @@ When a value is quoted for an exact match (like the one above), which quote form
 
 Claude writes much better property queries when you paste in [Constructing Property Queries](https://docs.datafiniti.co/docs/constructing-property-queries) and [Possible Values for Property Fields](https://docs.datafiniti.co/docs/possible-values-for-property-fields). Without them it will guess at field names and status values, and property status in particular is easy to get wrong.
 
-Take the query Claude produced and run it in [Postman](https://docs.datafiniti.co/docs/postman-property-examples), cURL, or an SDK. Mind the exact-match quoting (see the note above) — plain `"` in the raw query, escaped `\"` inside JSON:
+Take the query Claude produced and run it in [Postman](https://docs.datafiniti.co/property-data-with-postman-mcp), cURL, or an SDK. Mind the exact-match quoting (see the note above) — plain `"` in the raw query, escaped `\"` inside JSON:
 
 ```json
 {
-  "data_type": "property",
+  "data_type": "properties",
   "query": "country:US AND province:TX AND city:Austin AND propertyType:\"Single Family Dwelling\" AND mostRecentStatus:\"For Sale\"",
   "num_records": 5,
   "view": [{"name": "address"}, {"name": "city"}, {"name": "province"}, {"name": "mostRecentPriceAmount"}]
@@ -77,12 +81,12 @@ Claude calls `df_count` first (free) to size the result, then `df_search` for th
 
 ```json
 {
-  "data_type": "property",
+  "data_type": "properties",
   "query": "country:US AND province:TX AND city:Austin AND propertyType:\"Single Family Dwelling\" AND mostRecentStatus:\"For Sale\""
 }
 ```
 
-With the connector active, searches and downloads charge credits against the Datafiniti account you authorized; counting is free. See [MCP Server](https://docs.datafiniti.co/mcp-server) for the full tool reference, and [Property Data with AI](https://docs.datafiniti.co/docs/property-data-with-ai) for property fields, statuses, and prompts.\
+With the connector active, searches and downloads charge credits against the Datafiniti account you authorized; counting is free. See [MCP Server](https://docs.datafiniti.co/mcp-server) for the full tool reference.\
 \\
 
 <Image src="https://blob-cdn.documentation.ai/org-a829270c-4408-45aa-90cb-a8cad2967955/doc-82f0e261-4f6b-45af-9f00-b0b805bf07d2/1791149865030-dshbkc9ykpc-property-MCP-COUNT-response.png?fm=auto&auto=compress%2Cformat" width="1582" height="1429" alt="" />
@@ -110,12 +114,12 @@ To run this across a whole client list, have Claude loop the query over each add
 <Callout kind="tip" collapsed="false">
   **Owner and transaction data timing**
 
-  Homeowner contact details and transaction records are typically available within about two weeks after a property is marked sold, while deed and ownership updates are validated and matched. For more info on matching [home owners to their property](/docs/contact-new-home-owners).&#x20;
+  Homeowner contact details and transaction records are typically available within about two weeks after a property is marked sold, while deed and ownership updates are validated and matched. For more info on matching [home owners to their property](/docs/contact-new-home-owners).
 </Callout>
 
 Next steps
 
-- Same flow for [People](https://docs.datafiniti.co/docs/claude-people-examples), [Product](https://docs.datafiniti.co/docs/claude-product-examples), or [Business](https://docs.datafiniti.co/docs/claude-business-examples) data.
+- Same flow for [People](https://docs.datafiniti.co/people-data-with-claude), [Product](https://docs.datafiniti.co/product-data-with-claude), or [Business](https://docs.datafiniti.co/business-data-with-claude) data.
 - Setup for both paths: [Claude](https://docs.datafiniti.co/claude).
 - Full tool reference: [MCP Server](https://docs.datafiniti.co/mcp-server).
 

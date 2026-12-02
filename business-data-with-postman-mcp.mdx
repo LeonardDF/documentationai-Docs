@@ -1,9 +1,13 @@
 ---
 title: Business Data with Postman MCP
-description: >-
-  Drive the Datafiniti MCP tools against business data by hand in Postman —
-  count, search, filter on a range, and start a download.
 ---
+> For the complete documentation index, see [llms.txt](https://docs.datafiniti.co/llms.txt).
+> Use it to discover all available pages before exploring further.
+
+#
+
+Drive the Datafiniti MCP tools against business data by hand in Postman — count, search, filter on a range, and start a download.
+
 # Postman — Business Examples
 
 This guide walks through calling the Datafiniti MCP tools against **business data** by hand in Postman — selecting a tool, filling in its argument form, sending, and reading the response. It assumes you've already connected Postman to the MCP server and authenticated; if not, start with the [Postman](https://docs.datafiniti.co/postman) guide for download, token, request, and connection setup.
@@ -20,7 +24,7 @@ Select the `df_count` tool and fill in `data_type` and `query`:
 
 ```json
 {
-  "data_type": "business",
+  "data_type": "businesses",
   "query": "categories:hotels AND country:US"
 }
 ```
@@ -33,9 +37,7 @@ Send it. `df_count` returns a match count with no records and no credit cost:
 }
 ```
 
-
-
-_Screenshot: the&#x20;_``_&#x20;argument form and its response._
+_Screenshot: the `df_count` argument form and its response._
 
 **Count first, spend nothing**
 
@@ -47,7 +49,7 @@ Select `df_search`. Add `num_records` and a `view`:
 
 ```json
 {
-  "data_type": "business",
+  "data_type": "businesses",
   "query": "categories:hotels AND country:US AND province:NV",
   "num_records": 5,
   "view": [{"name": "name"}, {"name": "address"}, {"name": "city"}, {"name": "province"}, {"name": "postalCode"}, {"name": "phones"}, {"name": "categories"}]
@@ -73,9 +75,7 @@ Send it. The response has the same shape as a REST search:
 }
 ```
 
-
-
-_Screenshot: the&#x20;_``_&#x20;argument form and its response._
+_Screenshot: the `df_search` argument form and its response._
 
 **Quoting exact-match values**
 
@@ -87,7 +87,7 @@ Business queries combine field conditions with boolean operators. Restaurants of
 
 ```json
 {
-  "data_type": "business",
+  "data_type": "businesses",
   "query": "categories:restaurants AND categories:Italian AND city:\"San Francisco\""
 }
 ```
@@ -96,7 +96,7 @@ Or match more than one category with parentheses:
 
 ```json
 {
-  "data_type": "business",
+  "data_type": "businesses",
   "query": "categories:(hotels OR motels) AND country:US"
 }
 ```
@@ -107,7 +107,7 @@ Numeric fields such as revenue accept range syntax. Businesses within a revenue 
 
 ```json
 {
-  "data_type": "business",
+  "data_type": "businesses",
   "query": "categories:restaurants AND country:US AND revenue:[1000000 TO 5000000]"
 }
 ```
@@ -116,12 +116,13 @@ Ranges work the same way for other numeric and date fields on the record.
 
 ## 5. Start a download with `df_start_download`
 
-For the full set, select `df_start_download` and add a `format`:
+For the full set, select `df_start_download` and add `num_records` (required, 1–100,000 — set it to the count or fewer) and a `format`:
 
 ```json
 {
-  "data_type": "business",
+  "data_type": "businesses",
   "query": "categories:hotels AND country:US",
+  "num_records": 58310,
   "format": "JSON",
   "view": [{"name": "name"}, {"name": "address"}, {"name": "city"}, {"name": "province"}, {"name": "postalCode"}, {"name": "phones"}, {"name": "categories"}]
 }
@@ -137,23 +138,21 @@ It returns a JSON object with the new download id. Copy the id into `df_download
 
 The status comes back as `queued`, `running`, `completed`, or `cancelled`. Once completed, the response includes result-file links, valid for 7 days.
 
-
-
 _Screenshot: starting a download and polling its status._
 
 **Download size follows your plan**
 
-How many records a download can return is governed by your [subscription plan](https://portal.datafiniti.co/settings/billing/subscription). To page a smaller set by hand, `df_search` returns up to 10,000 records across calls.
+How many records a download can return is governed by your [subscription plan](https://portal.datafiniti.co/settings/billing/subscription). To page through a smaller set instead, use `df_pagination`: up to 50 records per page and 10,000 per query.
 
 ## 6. Try a business prompt
 
 Select a prompt such as `discover_business_revenue`, `search_business_by_address`, or `search_restaurants_by_cuisine` from Postman's prompt list. It returns a ready-to-run query; copy that into `df_search` or `df_start_download` to run it.
 
-For the full list of business prompts, see [Business Data with AI](https://docs.datafiniti.co/docs/business-data-with-ai).
+To see every business prompt the server exposes, list the prompts in your client (for example, Postman's prompt list or a `prompts/list` call).
 
 ## Next steps
 
-- Same flow for [Property](https://docs.datafiniti.co/docs/postman-property-examples), [People](https://docs.datafiniti.co/docs/postman-people-examples), or [Product](https://docs.datafiniti.co/docs/postman-product-examples).
+- Same flow for [Property](https://docs.datafiniti.co/property-data-with-postman-mcp), [People](https://docs.datafiniti.co/people-data-with-postman), or [Product](https://docs.datafiniti.co/product-data-with-postman).
 - Setup and connection: [Postman](https://docs.datafiniti.co/postman).
 - Full tool reference: [MCP Server](https://docs.datafiniti.co/mcp-server).
 

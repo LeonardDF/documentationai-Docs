@@ -1,9 +1,13 @@
 ---
 title: Product Data with Claude
-description: >-
-  Build Datafiniti product queries with Claude — in a plain conversation you run
-  yourself, or by letting a connected Claude run them for you.
 ---
+> For the complete documentation index, see [llms.txt](https://docs.datafiniti.co/llms.txt).
+> Use it to discover all available pages before exploring further.
+
+#
+
+Build Datafiniti product queries with Claude — in a plain conversation you run yourself, or by letting a connected Claude run them for you.
+
 # Claude — Product Examples
 
 <Callout kind="alert" collapsed="false">
@@ -45,11 +49,11 @@ When a value is quoted for an exact match (like the one above), which quote form
 
 Product data leans on nested structures — prices, descriptions, and reviews. Paste in [Constructing Product Queries](https://docs.datafiniti.co/docs/constructing-product-queries) so Claude uses dot notation for sub-fields (`descriptions.value`) and the compound `{}` syntax correctly, rather than a plain `AND` that would match across separate nested objects.
 
-Take the query Claude produced and run it in [Postman](https://docs.datafiniti.co/docs/postman-product-examples), cURL, or an SDK. Nested sub-fields go in the view as `{"name": "<field>"}` objects with dot notation:
+Take the query Claude produced and run it in [Postman](https://docs.datafiniti.co/product-data-with-postman), cURL, or an SDK. Nested sub-fields go in the view as `{"name": "<field>"}` objects with dot notation:
 
 ```json
 {
-  "data_type": "product",
+  "data_type": "products",
   "query": "brand:Apple AND categories:laptops AND prices:{amount:[* TO 1000] AND currency:USD}",
   "num_records": 5,
   "view": [{"name": "name"}, {"name": "brand"}, {"name": "prices.amount"}, {"name": "prices.currency"}]
@@ -68,14 +72,15 @@ Claude calls `df_count` first (free), then `df_search` for a sample. For a bulk 
 
 ```json
 {
-  "data_type": "product",
+  "data_type": "products",
   "query": "categories:laptops",
+  "num_records": 10000,
   "format": "JSON",
   "view": [{"name": "name"}, {"name": "brand"}, {"name": "descriptions.value"}, {"name": "reviews.text"}]
 }
 ```
 
-With the connector active, searches and downloads charge credits against the account you authorized; counting is free. See [MCP Server](https://docs.datafiniti.co/mcp-server) for the full tool reference, and [Product Data with AI](https://docs.datafiniti.co/docs/product-data-with-ai) for product fields and prompts.\\
+With the connector active, searches and downloads charge credits against the account you authorized; counting is free. See [MCP Server](https://docs.datafiniti.co/mcp-server) for the full tool reference.\\
 
 <Image src="https://blob-cdn.documentation.ai/org-a829270c-4408-45aa-90cb-a8cad2967955/doc-82f0e261-4f6b-45af-9f00-b0b805bf07d2/1791153520891-266hduzxb9g-product-data-laptops-exp.png?fm=auto&auto=compress%2Cformat" width="1596" height="1420" alt="" />
 
@@ -121,8 +126,9 @@ For analytics you'll usually want the full set rather than a sample, so this is 
 
 ```json
 {
-  "data_type": "product",
+  "data_type": "products",
   "query": "taxonomy:\"pet supplies\" AND categories:food AND prices:*",
+  "num_records": 10000,
   "format": "JSON",
   "view": [{"name": "name"}, {"name": "brand"}, {"name": "categories"}, {"name": "taxonomy"}, {"name": "prices"}]
 }
@@ -132,6 +138,7 @@ Each returned record carries its full `prices` array — every observed price wi
 
 ## Next steps
 
-- Same flow for [Property](https://docs.datafiniti.co/docs/claude-property-examples), [People](https://docs.datafiniti.co/docs/claude-people-examples), or [Business](https://docs.datafiniti.co/docs/claude-business-examples) data.
+- Same flow for [Property](https://docs.datafiniti.co/property-data-with-claude), [People](https://docs.datafiniti.co/people-data-with-claude), or [Business](https://docs.datafiniti.co/business-data-with-claude) data.
 - Setup for both paths: [Claude](https://docs.datafiniti.co/claude).
 - Full tool reference: [MCP Server](https://docs.datafiniti.co/mcp-server).
+

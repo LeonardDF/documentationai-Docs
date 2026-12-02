@@ -1,9 +1,13 @@
 ---
 title: People Data with Postman MCP
-description: >-
-  Drive the Datafiniti MCP tools against people data by hand in Postman — count,
-  search, refine, and start a download.
 ---
+> For the complete documentation index, see [llms.txt](https://docs.datafiniti.co/llms.txt).
+> Use it to discover all available pages before exploring further.
+
+#
+
+Drive the Datafiniti MCP tools against people data by hand in Postman — count, search, refine, and start a download.
+
 # Postman — People Examples
 
 This guide walks through calling the Datafiniti MCP tools against **people data** by hand in Postman — selecting a tool, filling in its argument form, sending, and reading the response. It assumes you've already connected Postman to the MCP server and authenticated; if not, start with the [Postman](https://docs.datafiniti.co/postman) guide for download, token, request, and connection setup.
@@ -72,8 +76,6 @@ Send it. The response has the same shape as a REST search:
 }
 ```
 
-
-
 <Image src="https://blob-cdn.documentation.ai/org-a829270c-4408-45aa-90cb-a8cad2967955/doc-82f0e261-4f6b-45af-9f00-b0b805bf07d2/1790270319700-igdf656o4u-people_MCP_Search.png?fm=auto&auto=compress%2Cformat" width="1785" height="1273" alt="" />
 
 <Callout kind="tip" collapsed="false">
@@ -121,12 +123,13 @@ Nested sub-fields use dot notation in the field name. For the available saved vi
 
 ## 5. Start a download with `df_start_download`
 
-For the full set, select `df_start_download` and add a `format`:
+For the full set, select `df_start_download` and add `num_records` (required, 1–100,000 — set it to the count or fewer) and a `format`:
 
 ```json
 {
   "data_type": "people",
   "query": "country:US AND title:\"Chief Executive Officer\"",
+  "num_records": 100000,
   "format": "JSON",
   "view": [{"name": "firstName"}, {"name": "firstName"}, {"name": "jobTitle"}, {"name": "businessName"}, {"name": "emails"}, {"name": "phones"}, {"name": "city"}, {"name": "province"}]
 }
@@ -147,20 +150,18 @@ The status comes back as `queued`, `running`, `completed`, or `cancelled`. Once 
 <Callout kind="alert" collapsed="false">
   **Download size follows your plan**
 
-  How many records a download can return is governed by your [subscription plan](https://portal.datafiniti.co/settings/billing/subscription). To page a smaller set by hand, `df_search` returns up to 50 records across calls.
+  How many records a download can return is governed by your [subscription plan](https://portal.datafiniti.co/settings/billing/subscription). To page through a smaller set instead, use `df_pagination`: up to 50 records per page and 10,000 per query.
 </Callout>
-
-
 
 ## 6. Try a people prompt
 
 Select a prompt such as `gather_people_contact_info` or `link_people_to_property` from Postman's prompt list. It returns a ready-to-run query; copy that into `df_search` or `df_start_download` to run it.
 
-For the full list of people prompts, see [People Data with AI](https://docs.datafiniti.co/docs/people-data-with-ai).
+To see every people prompt the server exposes, list the prompts in your client (for example, Postman's prompt list or a `prompts/list` call).
 
 ## Next steps
 
-- Same flow for [Property](https://docs.datafiniti.co/docs/postman-property-examples), [Product](https://docs.datafiniti.co/docs/postman-product-examples), or [Business](https://docs.datafiniti.co/docs/postman-business-examples).
+- Same flow for [Property](https://docs.datafiniti.co/property-data-with-postman-mcp), [Product](https://docs.datafiniti.co/product-data-with-postman), or [Business](https://docs.datafiniti.co/business-data-with-postman-mcp).
 - Setup and connection: [Postman](https://docs.datafiniti.co/postman).
 - Full tool reference: [MCP Server](https://docs.datafiniti.co/mcp-server).
 
