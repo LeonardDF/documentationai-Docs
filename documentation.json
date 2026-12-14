@@ -2416,12 +2416,29 @@
   },
   "seo": {
     "robots:index": true,
-    "robots:follow": true
+    "robots:follow": true,
+    "skill-md:enabled": true,
+    "jsonld": {
+      "organization": {
+        "name": "Datafiniti",
+        "legalName": "Datafiniti LLC",
+        "url": "datafiniti.co",
+        "sameAs": [
+          "https://www.linkedin.com/company/datafiniti"
+        ]
+      }
+    }
   },
   "initialRoute": "home",
   "integrations": {
     "gtm": {
       "tagId": "GTM-N886Q4F"
+    },
+    "cookies": {
+      "analytics": {
+        "key": "",
+        "value": ""
+      }
     }
   },
   "redirects": [
